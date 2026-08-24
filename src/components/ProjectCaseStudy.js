@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { FiArrowLeft, FiArrowUpRight, FiGithub } from "react-icons/fi";
-import { projects } from "../portfolioData";
+import { projects } from "../data/portfolio";
 import "../portfolioEnhancements.css";
 
 const ProjectCaseStudy = () => {
@@ -19,7 +19,7 @@ const ProjectCaseStudy = () => {
         <Link className="back-link" to="/#projects"><FiArrowLeft /> All projects</Link>
         <div className="case-hero-grid">
           <div><span className="eyebrow">{project.status} · Case study</span><h1>{project.name}</h1><p className="case-subtitle">{project.subtitle}</p><p className="case-intro">{project.description}</p><div className="tag-list case-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><a className="button primary" href={project.github} target="_blank" rel="noreferrer"><FiGithub /> View repository <FiArrowUpRight /></a></div>
-          <div className={`case-visual ${project.accent}`} aria-hidden="true"><span className="case-number">{project.number}</span><strong>{project.name}</strong><p>{project.accent === "ledger" ? "Order → Payment → Ledger → Access → Payout" : project.accent === "route" ? "Graph → API → C++ Engine → Events → Playback" : "User → API → Content → Moderation"}</p></div>
+          <div className={`case-visual ${project.accent}`} aria-hidden="true"><span className="case-number">{project.number}</span><strong>{project.name}</strong><p>{project.visualFlow}</p></div>
         </div>
       </section>
       <section className="case-section section-shell case-two-col"><article><span className="case-kicker">Problem</span><h2>What needed to be solved</h2><p>{caseStudy.problem}</p></article><article><span className="case-kicker">Approach</span><h2>How I approached it</h2><p>{caseStudy.solution}</p></article></section>
